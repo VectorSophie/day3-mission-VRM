@@ -1,0 +1,156 @@
+:root {
+  font-family: "Noto Sans", "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  min-height: 100vh;
+}
+
+.panel {
+  border-right: 1px solid #dde3ee;
+  background: #ffffff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel .subtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.88rem;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input,
+textarea,
+button,
+select {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #d1d9e7;
+  background: #ffffff;
+  color: #111827;
+  padding: 10px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+button {
+  cursor: pointer;
+  background: #2563eb;
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chat-log {
+  border: 1px solid #dbe3f0;
+  border-radius: 12px;
+  padding: 8px;
+  overflow: auto;
+  flex: 1;
+  background: #f8fafc;
+}
+
+.chat-row {
+  margin: 0 0 10px;
+  line-height: 1.4;
+  font-size: 0.92rem;
+  max-width: 86%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d9e2ef;
+  background: #ffffff;
+}
+
+.chat-row strong {
+  color: #2563eb;
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.chat-user {
+  margin-left: auto;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.chat-assistant {
+  margin-right: auto;
+}
+
+.chat-system {
+  margin-right: auto;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.viewer {
+  position: relative;
+}
+
+.viewer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+  border: 1px solid #dbe3f0;
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 250px;
+}
+
+@media (max-width: 920px) {
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(420px, 1fr);
+  }
+
+  .panel {
+    border-right: 0;
+    border-bottom: 1px solid #dde3ee;
+  }
+}
